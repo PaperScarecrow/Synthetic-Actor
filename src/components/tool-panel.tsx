@@ -38,7 +38,7 @@ export function ToolPanel({ character }: ToolPanelProps) {
   const [socialPlatform, setSocialPlatform] = useState("Instagram");
   const [socialTopic, setSocialTopic] = useState("");
   const [socialTone, setSocialTone] = useState("");
-  const [socialResult, setSocialResult] = useState<string | null>(null);
+  const [socialResult, setSocialResult] = useState<string[] | null>(null);
   const [isSocialLoading, setIsSocialLoading] = useState(false);
   
   // State for Multilingual Tool
@@ -77,12 +77,12 @@ export function ToolPanel({ character }: ToolPanelProps) {
     setSocialResult(null);
     try {
       const result = await createSocialMediaContent({
-        characterProfile: `Name: ${character.name}, Age: ${character.age}, Likes: ${character.likes.join(', ')}, Dislikes: ${character.dislikes.join(', ')}`,
+        characterProfile: `Name: ${character.name}, Age: ${character.age}, Core Interests: ${character.coreInterests.join(', ')}, Likes: ${character.likes.join(', ')}, Dislikes: ${character.dislikes.join(', ')}`,
         socialMediaPlatform: socialPlatform,
         contentTopic: socialTopic,
         desiredTone: socialTone,
       });
-      setSocialResult(result.content);
+      setSocialResult(result.contentOptions);
     } catch (e) {
       toast({ variant: "destructive", title: "Error", description: "Failed to create social content." });
     } finally {
@@ -177,16 +177,20 @@ export function ToolPanel({ character }: ToolPanelProps) {
           </div>
           <Button onClick={handleSocialContent} disabled={isSocialLoading}>
              {isSocialLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
-            Generate Post
+            Generate Post Options
           </Button>
-           {socialResult && (
-            <Card className="mt-4 bg-muted/50">
-              <CardContent className="pt-6 space-y-2">
-                 <h4 className="font-semibold">Generated Content</h4>
-                 <p className="text-sm whitespace-pre-wrap">{socialResult}</p>
-                 <Button variant="outline" className="mt-2">Approve & Post</Button>
-              </CardContent>
-            </Card>
+           {socialResult && socialResult.length > 0 && (
+            <div className="mt-4 space-y-4">
+              <h4 className="font-semibold">Generated Content Options</h4>
+              {socialResult.map((content, index) => (
+                <Card key={index} className="bg-muted/50">
+                  <CardContent className="p-4 flex items-center justify-between">
+                    <p className="text-sm whitespace-pre-wrap flex-1 mr-4">{content}</p>
+                    <Button variant="outline" size="sm">Approve & Post</Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           )}
         </AccordionContent>
       </AccordionItem>

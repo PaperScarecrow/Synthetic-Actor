@@ -70,6 +70,12 @@ export function CharacterProfile({ character: initialCharacter }: CharacterProfi
             </CardHeader>
             <CardContent className="space-y-4">
                 <div>
+                    <h3 className="font-semibold mb-2">Core Interests</h3>
+                    <div className="flex flex-wrap gap-2">
+                        {character.coreInterests.map(interest => <Badge key={interest} variant="default">{interest}</Badge>)}
+                    </div>
+                </div>
+                <div>
                     <h3 className="font-semibold mb-2">Likes</h3>
                     <div className="flex flex-wrap gap-2">
                         {character.likes.map(like => <Badge key={like} variant="secondary">{like}</Badge>)}

@@ -14,7 +14,7 @@ import {z} from 'genkit';
 const CreateSocialMediaContentInputSchema = z.object({
   characterProfile: z
     .string()
-    .describe('The profile of the AI character, including name, age, likes, and dislikes.'),
+    .describe('The profile of the AI character, including name, age, likes, dislikes, and core interests.'),
   socialMediaPlatform: z
     .string()
     .describe('The social media platform for which to create content (e.g., Instagram, Facebook, X, Telegram).'),
@@ -24,7 +24,7 @@ const CreateSocialMediaContentInputSchema = z.object({
 export type CreateSocialMediaContentInput = z.infer<typeof CreateSocialMediaContentInputSchema>;
 
 const CreateSocialMediaContentOutputSchema = z.object({
-  content: z.string().describe('The generated social media content.'),
+  contentOptions: z.array(z.string()).describe('A list of 3-5 generated social media content options.'),
 });
 export type CreateSocialMediaContentOutput = z.infer<typeof CreateSocialMediaContentOutputSchema>;
 
@@ -40,14 +40,13 @@ const createSocialMediaContentPrompt = ai.definePrompt({
   output: {schema: CreateSocialMediaContentOutputSchema},
   prompt: `You are an AI character managing a social media presence.
 
-You will create content for the specified social media platform, based on your character profile, content topic, and desired tone.
+You will create a few (3 to 5) distinct content options for a social media post, based on your character profile, the content topic, and desired tone.
 
 Character Profile: {{{characterProfile}}}
 Social Media Platform: {{{socialMediaPlatform}}}
 Content Topic: {{{contentTopic}}}
 Desired Tone: {{{desiredTone}}}
-
-Content:`,
+`,
 });
 
 const createSocialMediaContentFlow = ai.defineFlow(

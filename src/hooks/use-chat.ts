@@ -37,6 +37,7 @@ export function useChat(character: Character) {
         characterName: character.name,
         userInput: input,
         characterSystemPrompt: character.systemPrompt,
+        coreInterests: character.coreInterests,
       });
 
       const assistantMessage: Message = {

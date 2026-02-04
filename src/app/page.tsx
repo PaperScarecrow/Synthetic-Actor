@@ -6,7 +6,7 @@ export default function Home() {
     <div className="container max-w-screen-2xl py-8">
       <div className="mb-8 text-center">
         <h1 className="text-4xl font-bold font-headline tracking-tight text-primary md:text-5xl">
-          Choose Your Persona
+          Choose Your Actor
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
           Select an AI character to interact with and manage.

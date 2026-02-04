@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { SiteHeader } from '@/components/site-header';
 
 export const metadata: Metadata = {
-  title: 'PersonaVerse',
+  title: 'Actor-Action',
   description: 'An application for interacting with and managing AI characters.',
 };
 
