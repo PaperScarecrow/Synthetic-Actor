@@ -6,3 +6,4 @@ import '@/ai/flows/character-interaction.ts';
 import '@/ai/flows/social-media-content-creation.ts';
 import '@/ai/flows/multilingual-cultural-alignment.ts';
 import '@/ai/flows/lora-update.ts';
+import '@/ai/flows/daily-briefing.ts';

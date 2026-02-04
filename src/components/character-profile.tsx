@@ -12,6 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChatInterface } from "./chat-interface";
 import { ToolPanel } from "./tool-panel";
+import { DailyBriefingPanel } from "./daily-briefing-panel";
 
 interface CharacterProfileProps {
   character: Character;
@@ -110,14 +111,19 @@ export function CharacterProfile({ character: initialCharacter }: CharacterProfi
       {/* Right Column: Tabs */}
       <div className="lg:col-span-2">
         <Tabs defaultValue="interaction" className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="interaction">Interaction</TabsTrigger>
+            <TabsTrigger value="briefing">Daily Briefing</TabsTrigger>
             <TabsTrigger value="tools">Tools</TabsTrigger>
             <TabsTrigger value="history">Post History</TabsTrigger>
           </TabsList>
           
           <TabsContent value="interaction">
             <ChatInterface character={character} />
+          </TabsContent>
+
+          <TabsContent value="briefing">
+            <DailyBriefingPanel character={character} />
           </TabsContent>
 
           <TabsContent value="tools">
