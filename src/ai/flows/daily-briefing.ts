@@ -4,16 +4,14 @@
  * @fileOverview A flow for generating a daily social media briefing for an AI character.
  *
  * - generateDailyBriefing - A function that creates a summary of social media activity and suggests replies.
- * - DailyBriefingInputSchema - The input schema for the generateDailyBriefing function.
  * - DailyBriefingInput - The input type for the generateDailyBriefing function.
- * - DailyBriefingOutputSchema - The output schema for the generateDailyBriefing function.
  * - DailyBriefingOutput - The return type for the generateDailyBriefing function.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const DailyBriefingInputSchema = z.object({
+const DailyBriefingInputSchema = z.object({
   characterName: z.string().describe('The name of the AI character.'),
   characterProfile: z.string().describe("A summary of the character's personality, interests, and tone."),
 });
@@ -24,7 +22,7 @@ const InterestingPostSchema = z.object({
     suggestedReply: z.string().describe("A suggested reply for the character, written in their voice."),
 });
 
-export const DailyBriefingOutputSchema = z.object({
+const DailyBriefingOutputSchema = z.object({
   summary: z.string().describe("A brief summary of the most important topics and trends on the character's social media feed for the day."),
   interestingPosts: z.array(InterestingPostSchema).describe('A list of interesting posts and suggested replies.'),
 });
