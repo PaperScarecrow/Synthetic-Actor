@@ -1,1 +1,8 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/intelligent-web-navigation.ts';
+import '@/ai/flows/character-interaction.ts';
+import '@/ai/flows/social-media-content-creation.ts';
+import '@/ai/flows/multilingual-cultural-alignment.ts';
+import '@/ai/flows/lora-update.ts';
