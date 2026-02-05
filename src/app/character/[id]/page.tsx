@@ -1,16 +1,11 @@
 'use client';
 
-import { notFound } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import { useCharacterContext } from "@/context/character-context";
 import { CharacterProfile } from "@/components/character-profile";
 
-interface CharacterPageProps {
-  params: {
-    id: string;
-  };
-}
-
-export default function CharacterPage({ params }: CharacterPageProps) {
+export default function CharacterPage() {
+  const params = useParams<{ id: string }>();
   const { getCharacter } = useCharacterContext();
   const character = getCharacter(params.id);
 
