@@ -3,6 +3,7 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import { SiteHeader } from '@/components/site-header';
+import { CharacterProvider } from '@/context/character-context';
 
 export const metadata: Metadata = {
   title: 'Actor-Action',
@@ -25,9 +26,11 @@ export default function RootLayout({
         "min-h-screen bg-background font-body antialiased",
         "flex flex-col"
       )}>
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <Toaster />
+        <CharacterProvider>
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <Toaster />
+        </CharacterProvider>
       </body>
     </html>
   );

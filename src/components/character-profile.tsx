@@ -3,7 +3,8 @@
 import type { Character } from "@/lib/characters";
 import Image from "next/image";
 import { useState } from "react";
-import { Facebook, Instagram, Twitter, Send as TelegramIcon } from "lucide-react";
+import { Facebook, Instagram, Twitter, Send as TelegramIcon, Edit } from "lucide-react";
+import { useCharacterContext } from "@/context/character-context";
 
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -13,13 +14,21 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChatInterface } from "./chat-interface";
 import { ToolPanel } from "./tool-panel";
 import { DailyBriefingPanel } from "./daily-briefing-panel";
+import { Button } from "./ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "./ui/dialog";
+import { CharacterForm } from "./character-form";
 
 interface CharacterProfileProps {
   character: Character;
 }
 
-export function CharacterProfile({ character: initialCharacter }: CharacterProfileProps) {
-  const [character, setCharacter] = useState<Character>(initialCharacter);
+export function CharacterProfile({ character }: CharacterProfileProps) {
+  const { updateCharacter } = useCharacterContext();
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+
+  const handleSystemPromptChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    updateCharacter({ ...character, systemPrompt: e.target.value });
+  };
 
   const socialIcons = {
     twitter: <Twitter className="h-5 w-5" />,
@@ -45,21 +54,41 @@ export function CharacterProfile({ character: initialCharacter }: CharacterProfi
                   data-ai-hint={character.image.imageHint}
                 />
               </div>
-              <h1 className="mt-4 font-headline text-3xl font-bold">{character.name}</h1>
+              <div className="flex items-center gap-2 mt-4">
+                <h1 className="font-headline text-3xl font-bold">{character.name}</h1>
+                <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+                  <DialogTrigger asChild>
+                    <Button variant="ghost" size="icon" className="h-8 w-8">
+                      <Edit className="h-4 w-4" />
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-[600px]">
+                    <DialogHeader>
+                      <DialogTitle className="font-headline text-2xl">Edit {character.name}</DialogTitle>
+                      <DialogDescription>
+                        Update the details for this AI character.
+                      </DialogDescription>
+                    </DialogHeader>
+                    <CharacterForm character={character} onFinished={() => setIsEditDialogOpen(false)} />
+                  </DialogContent>
+                </Dialog>
+              </div>
               <p className="text-muted-foreground">Age {character.age}</p>
               
               <div className="mt-4 flex flex-wrap justify-center gap-2">
-                {Object.entries(character.socials).map(([platform, url]) => (
-                  <a
-                    key={platform}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {socialIcons[platform as keyof typeof socialIcons]}
-                  </a>
-                ))}
+                {Object.entries(character.socials).map(([platform, url]) =>
+                  url ? (
+                    <a
+                      key={platform}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      {socialIcons[platform as keyof typeof socialIcons]}
+                    </a>
+                  ) : null
+                )}
               </div>
             </div>
           </CardContent>
@@ -98,9 +127,7 @@ export function CharacterProfile({ character: initialCharacter }: CharacterProfi
           <CardContent>
             <Textarea
               value={character.systemPrompt}
-              onChange={(e) =>
-                setCharacter({ ...character, systemPrompt: e.target.value })
-              }
+              onChange={handleSystemPromptChange}
               className="min-h-[150px] text-sm"
               aria-label="System Prompt"
             />

@@ -99,7 +99,3 @@ export const characters: Character[] = [
     ],
   },
 ];
-
-export const getCharacter = (id: string): Character | undefined => {
-  return characters.find(c => c.id === id);
-};
