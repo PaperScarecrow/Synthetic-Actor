@@ -30,7 +30,7 @@ export function CharacterCard({ character }: CharacterCardProps) {
           </div>
         </CardHeader>
         <CardContent className="absolute bottom-0 w-full p-4">
-            <h2 className="text-2xl font-bold font-headline text-accent">
+            <h2 className="text-2xl font-bold font-headline text-accent" style={{ textShadow: '0 0 5px black' }}>
               {character.name}
             </h2>
              <p className="text-sm text-card-foreground/80">
