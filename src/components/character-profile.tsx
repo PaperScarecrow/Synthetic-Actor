@@ -41,7 +41,7 @@ export function CharacterProfile({ character }: CharacterProfileProps) {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
       {/* Left Column: Profile Info */}
       <div className="lg:col-span-1 space-y-8">
-        <Card>
+        <Card className="border-accent/50">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
               <div className="relative h-32 w-32 rounded-full overflow-hidden shadow-lg border-4 border-primary">
@@ -94,7 +94,7 @@ export function CharacterProfile({ character }: CharacterProfileProps) {
           </CardContent>
         </Card>
         
-        <Card>
+        <Card className="border-accent/50">
             <CardHeader>
                 <CardTitle className="font-headline text-xl">Profile</CardTitle>
             </CardHeader>
@@ -120,7 +120,7 @@ export function CharacterProfile({ character }: CharacterProfileProps) {
             </CardContent>
         </Card>
 
-        <Card>
+        <Card className="border-accent/50">
           <CardHeader>
             <CardTitle className="font-headline text-xl">System Prompt</CardTitle>
           </CardHeader>
@@ -158,7 +158,7 @@ export function CharacterProfile({ character }: CharacterProfileProps) {
           </TabsContent>
 
           <TabsContent value="history">
-            <Card>
+            <Card className="border-accent/50">
                 <CardHeader>
                     <CardTitle className="font-headline text-xl">Recent Posts</CardTitle>
                 </CardHeader>

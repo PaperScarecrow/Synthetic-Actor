@@ -4,7 +4,6 @@ import Image from "next/image";
 import {
   Card,
   CardContent,
-  CardFooter,
   CardHeader,
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -31,10 +30,10 @@ export function CharacterCard({ character }: CharacterCardProps) {
           </div>
         </CardHeader>
         <CardContent className="absolute bottom-0 w-full p-4">
-            <h2 className="text-2xl font-bold font-headline text-primary-foreground">
+            <h2 className="text-2xl font-bold font-headline text-accent">
               {character.name}
             </h2>
-             <p className="text-sm text-primary-foreground/80">
+             <p className="text-sm text-card-foreground/80">
               {character.likes[0]} &bull; {character.likes[1]}
             </p>
         </CardContent>

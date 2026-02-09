@@ -125,118 +125,122 @@ export function ToolPanel({ character }: ToolPanelProps) {
   }
 
   return (
-    <Accordion type="single" collapsible className="w-full" defaultValue="item-1">
-      <AccordionItem value="item-1">
-        <AccordionTrigger className="font-headline text-lg">Web Navigation</AccordionTrigger>
-        <AccordionContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="web-url">URL</Label>
-            <Input id="web-url" placeholder="https://example.com" value={webNavUrl} onChange={(e) => setWebNavUrl(e.target.value)} />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="web-prompt">Prompt</Label>
-            <Textarea id="web-prompt" placeholder="Summarize the article for a tweet..." value={webNavPrompt} onChange={(e) => setWebNavPrompt(e.target.value)} />
-          </div>
-          <Button onClick={handleWebNav} disabled={isWebNavLoading}>
-            {isWebNavLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
-            Navigate & Draft
-          </Button>
-          {webNavResult && (
-            <Card className="mt-4 bg-muted/50">
-              <CardContent className="pt-6 space-y-4">
-                <div>
-                  <h4 className="font-semibold mb-2">Drafted Content</h4>
-                  <p className="text-sm whitespace-pre-wrap">{webNavResult.draftedContent}</p>
-                </div>
-                <div>
-                  <h4 className="font-semibold mb-2">Navigation History</h4>
-                  <p className="text-sm text-muted-foreground">{webNavResult.navigationHistory.join(', ')}</p>
-                </div>
-              </CardContent>
-            </Card>
-          )}
-        </AccordionContent>
-      </AccordionItem>
-
-      <AccordionItem value="item-2">
-        <AccordionTrigger className="font-headline text-lg">Social Media Content</AccordionTrigger>
-        <AccordionContent className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="space-y-2">
-                <Label htmlFor="social-platform">Platform</Label>
-                <Input id="social-platform" value={socialPlatform} onChange={(e) => setSocialPlatform(e.target.value)} />
-            </div>
-            <div className="space-y-2">
-                <Label htmlFor="social-topic">Topic</Label>
-                <Input id="social-topic" placeholder="Latest tech news" value={socialTopic} onChange={(e) => setSocialTopic(e.target.value)} />
-            </div>
-            <div className="space-y-2">
-                <Label htmlFor="social-tone">Tone</Label>
-                <Input id="social-tone" placeholder="Witty and concise" value={socialTone} onChange={(e) => setSocialTone(e.target.value)} />
-            </div>
-          </div>
-          <Button onClick={handleSocialContent} disabled={isSocialLoading}>
-             {isSocialLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
-            Generate Post Options
-          </Button>
-           {socialResult && socialResult.length > 0 && (
-            <div className="mt-4 space-y-4">
-              <h4 className="font-semibold">Generated Content Options</h4>
-              {socialResult.map((content, index) => (
-                <Card key={index} className="bg-muted/50">
-                  <CardContent className="p-4 flex items-center justify-between">
-                    <p className="text-sm whitespace-pre-wrap flex-1 mr-4">{content}</p>
-                    <Button variant="outline" size="sm">Approve & Post</Button>
+    <Card className="border-accent/50">
+      <CardContent className="pt-6">
+        <Accordion type="single" collapsible className="w-full" defaultValue="item-1">
+          <AccordionItem value="item-1">
+            <AccordionTrigger className="font-headline text-lg">Web Navigation</AccordionTrigger>
+            <AccordionContent className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="web-url">URL</Label>
+                <Input id="web-url" placeholder="https://example.com" value={webNavUrl} onChange={(e) => setWebNavUrl(e.target.value)} />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="web-prompt">Prompt</Label>
+                <Textarea id="web-prompt" placeholder="Summarize the article for a tweet..." value={webNavPrompt} onChange={(e) => setWebNavPrompt(e.target.value)} />
+              </div>
+              <Button onClick={handleWebNav} disabled={isWebNavLoading}>
+                {isWebNavLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
+                Navigate & Draft
+              </Button>
+              {webNavResult && (
+                <Card className="mt-4 bg-muted/50">
+                  <CardContent className="pt-6 space-y-4">
+                    <div>
+                      <h4 className="font-semibold mb-2">Drafted Content</h4>
+                      <p className="text-sm whitespace-pre-wrap">{webNavResult.draftedContent}</p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-2">Navigation History</h4>
+                      <p className="text-sm text-muted-foreground">{webNavResult.navigationHistory.join(', ')}</p>
+                    </div>
                   </CardContent>
                 </Card>
-              ))}
-            </div>
-          )}
-        </AccordionContent>
-      </AccordionItem>
+              )}
+            </AccordionContent>
+          </AccordionItem>
 
-      <AccordionItem value="item-3">
-        <AccordionTrigger className="font-headline text-lg">Multilingual Alignment</AccordionTrigger>
-        <AccordionContent className="space-y-4">
-            <div className="space-y-2">
-                <Label htmlFor="ml-text">Text to Translate</Label>
-                <Textarea id="ml-text" placeholder="Enter text here..." value={mlText} onChange={(e) => setMlText(e.target.value)} />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <AccordionItem value="item-2">
+            <AccordionTrigger className="font-headline text-lg">Social Media Content</AccordionTrigger>
+            <AccordionContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-2">
-                    <Label htmlFor="ml-lang">Target Language</Label>
-                    <Input id="ml-lang" value={mlLang} onChange={(e) => setMlLang(e.target.value)} />
+                    <Label htmlFor="social-platform">Platform</Label>
+                    <Input id="social-platform" value={socialPlatform} onChange={(e) => setSocialPlatform(e.target.value)} />
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="ml-culture">Target Culture</Label>
-                    <Input id="ml-culture" value={mlCulture} onChange={(e) => setMlCulture(e.target.value)} />
+                    <Label htmlFor="social-topic">Topic</Label>
+                    <Input id="social-topic" placeholder="Latest tech news" value={socialTopic} onChange={(e) => setSocialTopic(e.target.value)} />
                 </div>
-            </div>
-            <Button onClick={handleMlAlignment} disabled={isMlLoading}>
-                {isMlLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
-                Translate & Align
-            </Button>
-             {mlResult && (
-                <Card className="mt-4 bg-muted/50">
-                <CardContent className="pt-6 space-y-2">
-                    <h4 className="font-semibold">Aligned Text</h4>
-                    <p className="text-sm whitespace-pre-wrap">{mlResult}</p>
-                </CardContent>
-                </Card>
-            )}
-        </AccordionContent>
-      </AccordionItem>
-      
-       <AccordionItem value="item-4">
-        <AccordionTrigger className="font-headline text-lg">Character Model Update (LoRA)</AccordionTrigger>
-        <AccordionContent className="space-y-4">
-            <p className="text-sm text-muted-foreground">Update the character's underlying model by saving recent interactions. This helps the persona adapt and learn over time.</p>
-            <Button onClick={handleLoraUpdate} disabled={isLoraLoading}>
-                {isLoraLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
-                Check-in & Update Model
-            </Button>
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
+                <div className="space-y-2">
+                    <Label htmlFor="social-tone">Tone</Label>
+                    <Input id="social-tone" placeholder="Witty and concise" value={socialTone} onChange={(e) => setSocialTone(e.target.value)} />
+                </div>
+              </div>
+              <Button onClick={handleSocialContent} disabled={isSocialLoading}>
+                 {isSocialLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
+                Generate Post Options
+              </Button>
+               {socialResult && socialResult.length > 0 && (
+                <div className="mt-4 space-y-4">
+                  <h4 className="font-semibold">Generated Content Options</h4>
+                  {socialResult.map((content, index) => (
+                    <Card key={index} className="bg-muted/50">
+                      <CardContent className="p-4 flex items-center justify-between">
+                        <p className="text-sm whitespace-pre-wrap flex-1 mr-4">{content}</p>
+                        <Button variant="outline" size="sm">Approve & Post</Button>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              )}
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="item-3">
+            <AccordionTrigger className="font-headline text-lg">Multilingual Alignment</AccordionTrigger>
+            <AccordionContent className="space-y-4">
+                <div className="space-y-2">
+                    <Label htmlFor="ml-text">Text to Translate</Label>
+                    <Textarea id="ml-text" placeholder="Enter text here..." value={mlText} onChange={(e) => setMlText(e.target.value)} />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="ml-lang">Target Language</Label>
+                        <Input id="ml-lang" value={mlLang} onChange={(e) => setMlLang(e.target.value)} />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="ml-culture">Target Culture</Label>
+                        <Input id="ml-culture" value={mlCulture} onChange={(e) => setMlCulture(e.target.value)} />
+                    </div>
+                </div>
+                <Button onClick={handleMlAlignment} disabled={isMlLoading}>
+                    {isMlLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
+                    Translate & Align
+                </Button>
+                 {mlResult && (
+                    <Card className="mt-4 bg-muted/50">
+                    <CardContent className="pt-6 space-y-2">
+                        <h4 className="font-semibold">Aligned Text</h4>
+                        <p className="text-sm whitespace-pre-wrap">{mlResult}</p>
+                    </CardContent>
+                    </Card>
+                )}
+            </AccordionContent>
+          </AccordionItem>
+          
+           <AccordionItem value="item-4">
+            <AccordionTrigger className="font-headline text-lg">Character Model Update (LoRA)</AccordionTrigger>
+            <AccordionContent className="space-y-4">
+                <p className="text-sm text-muted-foreground">Update the character's underlying model by saving recent interactions. This helps the persona adapt and learn over time.</p>
+                <Button onClick={handleLoraUpdate} disabled={isLoraLoading}>
+                    {isLoraLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
+                    Check-in & Update Model
+                </Button>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </CardContent>
+    </Card>
   );
 }

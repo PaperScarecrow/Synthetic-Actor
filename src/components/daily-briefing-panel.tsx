@@ -37,7 +37,7 @@ export function DailyBriefingPanel({ character }: DailyBriefingPanelProps) {
   };
 
   return (
-    <Card>
+    <Card className="border-accent/50">
       <CardHeader>
         <CardTitle className="font-headline text-xl">Daily Social Media Briefing</CardTitle>
       </CardHeader>

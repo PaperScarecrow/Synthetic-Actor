@@ -18,7 +18,7 @@ export function ChatInterface({ character }: ChatInterfaceProps) {
   const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat(character);
 
   return (
-    <Card className="h-[70vh] flex flex-col">
+    <Card className="h-[70vh] flex flex-col border-accent/50">
       <CardHeader>
         <h3 className="font-headline text-xl">Chat with {character.name}</h3>
       </CardHeader>
