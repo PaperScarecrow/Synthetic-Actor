@@ -20,6 +20,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { CharacterForm } from "./character-form";
+import { LlmSettingsDialog } from "./llm-settings-dialog";
 
 
 export function SiteHeader() {
@@ -34,8 +35,8 @@ export function SiteHeader() {
             Actor-Action
           </span>
         </Link>
-        <div className="flex flex-1 items-center justify-end space-x-4">
-          <nav className="flex items-center space-x-4">
+        <div className="flex flex-1 items-center justify-end space-x-2">
+          <nav className="flex items-center space-x-2">
             <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
               <DialogTrigger asChild>
                 <Button variant="ghost">
@@ -54,18 +55,7 @@ export function SiteHeader() {
               </DialogContent>
             </Dialog>
 
-             <div className="w-[200px]">
-                <Select defaultValue="gemini-2.5-flash">
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select LLM Model" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="gemini-2.5-flash">Gemini 2.5 Flash</SelectItem>
-                    <SelectItem value="llama-3" disabled>Llama 3 (local)</SelectItem>
-                    <SelectItem value="mistral-7b" disabled>Mistral 7B (local)</SelectItem>
-                  </SelectContent>
-                </Select>
-             </div>
+            <LlmSettingsDialog />
           </nav>
         </div>
       </div>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { characterInteraction } from "@/ai/flows/character-interaction";
 import type { Character } from "@/lib/characters";
+import { useSettingsContext } from "@/context/settings-context";
 
 export interface Message {
   id: string;
@@ -11,6 +12,7 @@ export interface Message {
 }
 
 export function useChat(character: Character) {
+  const { settings } = useSettingsContext();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -38,6 +40,10 @@ export function useChat(character: Character) {
         userInput: input,
         characterSystemPrompt: character.systemPrompt,
         coreInterests: character.coreInterests,
+        model: settings.model,
+        temperature: settings.temperature,
+        topP: settings.topP,
+        topK: settings.topK,
       });
 
       const assistantMessage: Message = {
