@@ -6,22 +6,22 @@
   :root {
     --background: 257 90% 8%; /* #0D0221 */
     --foreground: 0 0% 90%; /* Lighter gray for better readability */
-    --card: 257 80% 12%;
+    --card: 257 80% 14%;
     --card-foreground: 0 0% 90%;
     --popover: 257 80% 10%;
     --popover-foreground: 0 0% 90%;
     --primary: 182 100% 50%; /* #00F6FF - Cyber Green */
     --primary-foreground: 257 90% 8%;
-    --secondary: 257 70% 20%;
+    --secondary: 257 70% 22%;
     --secondary-foreground: 0 0% 90%;
-    --muted: 257 70% 15%;
+    --muted: 257 70% 18%;
     --muted-foreground: 0 0% 60%;
     --accent: 333 87% 56%; /* #F02D88 - Pink */
     --accent-foreground: 0 0% 98%;
     --destructive: 0 72% 51%; /* Brighter red */
     --destructive-foreground: 0 0% 98%;
-    --border: 257 80% 25%;
-    --input: 257 80% 15%;
+    --border: 257 80% 35%;
+    --input: 257 80% 18%;
     --ring: 182 100% 60%;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
