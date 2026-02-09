@@ -8,6 +8,7 @@ export interface LlmSettings {
   topP: number;
   topK: number;
   apiKey?: string;
+  apiUrl?: string;
 }
 
 interface SettingsContextType {
@@ -21,6 +22,7 @@ const defaultSettings: LlmSettings = {
   topP: 1,
   topK: 40,
   apiKey: '',
+  apiUrl: '',
 };
 
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined);

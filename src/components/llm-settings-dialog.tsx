@@ -84,6 +84,18 @@ export function LlmSettingsDialog() {
             />
             <p className="text-xs text-muted-foreground">For local development, use the .env file. This setting is for deployed environments.</p>
           </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="api-url">API URL (Optional)</Label>
+            <Input 
+              id="api-url" 
+              type="url"
+              placeholder="http://localhost:8080/v1"
+              value={localSettings.apiUrl}
+              onChange={(e) => setLocalSettings(s => ({ ...s, apiUrl: e.target.value }))}
+            />
+            <p className="text-xs text-muted-foreground">Provide a URL for a local or custom-hosted model API.</p>
+          </div>
           
           <div className="space-y-2">
             <div className="flex justify-between">

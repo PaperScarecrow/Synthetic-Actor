@@ -10,14 +10,14 @@
     --card-foreground: 0 0% 90%;
     --popover: 257 80% 10%;
     --popover-foreground: 0 0% 90%;
-    --primary: 333 87% 56%; /* #F02D88 */
-    --primary-foreground: 0 0% 98%;
+    --primary: 182 100% 50%; /* #00F6FF - Cyber Green */
+    --primary-foreground: 257 90% 8%;
     --secondary: 257 70% 20%;
     --secondary-foreground: 0 0% 90%;
     --muted: 257 70% 15%;
     --muted-foreground: 0 0% 60%;
-    --accent: 182 100% 50%; /* #00F6FF */
-    --accent-foreground: 257 90% 8%;
+    --accent: 333 87% 56%; /* #F02D88 - Pink */
+    --accent-foreground: 0 0% 98%;
     --destructive: 0 72% 51%; /* Brighter red */
     --destructive-foreground: 0 0% 98%;
     --border: 257 80% 25%;
@@ -47,14 +47,14 @@
     --card-foreground: 0 0% 98%;
     --popover: 0 0% 3.9%;
     --popover-foreground: 0 0% 98%;
-    --primary: 333 80% 65%;
-    --primary-foreground: 333 87% 10%;
+    --primary: 182 100% 55%;
+    --primary-foreground: 0 0% 8%;
     --secondary: 0 0% 14.9%;
     --secondary-foreground: 0 0% 98%;
     --muted: 0 0% 14.9%;
     --muted-foreground: 0 0% 63.9%;
-    --accent: 182 100% 55%;
-    --accent-foreground: 0 0% 8%;
+    --accent: 333 80% 65%;
+    --accent-foreground: 333 87% 10%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 14.9%;

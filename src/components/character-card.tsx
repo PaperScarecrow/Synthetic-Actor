@@ -16,7 +16,7 @@ interface CharacterCardProps {
 export function CharacterCard({ character }: CharacterCardProps) {
   return (
     <Link href={`/character/${character.id}`} className="group block">
-      <Card className="h-full transform overflow-hidden rounded-lg bg-card shadow-md transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-xl">
+      <Card className="h-full transform overflow-hidden rounded-lg bg-card shadow-md transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-xl border-2 border-accent/30 hover:border-accent">
         <CardHeader className="p-0">
           <div className="relative h-64 w-full">
             <Image
