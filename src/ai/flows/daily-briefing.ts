@@ -19,7 +19,7 @@ export type DailyBriefingInput = z.infer<typeof DailyBriefingInputSchema>;
 
 const InterestingPostSchema = z.object({
     postContent: z.string().describe("The content of an interesting social media post from the character's feed."),
-    suggestedReply: z.string().describe("A suggested reply for the character, written in their voice."),
+    suggestedReplies: z.array(z.string()).describe("A list of 3 suggested replies for the character, written in their voice."),
 });
 
 const DailyBriefingOutputSchema = z.object({
@@ -55,7 +55,7 @@ Simulated Social Media Feed:
 
 Your output should be a JSON object containing:
 1.  'summary': A short paragraph summarizing the key themes from the feed.
-2.  'interestingPosts': An array of objects, each with 'postContent' and a 'suggestedReply'. Select 2-3 posts that the character would likely engage with.`,
+2.  'interestingPosts': An array of objects, each with 'postContent' and 'suggestedReplies'. For each post, provide an array of 3 distinct suggested replies. Select 2-3 posts that the character would likely engage with.`,
 });
 
 

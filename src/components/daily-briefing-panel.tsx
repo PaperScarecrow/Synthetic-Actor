@@ -64,9 +64,13 @@ export function DailyBriefingPanel({ character }: DailyBriefingPanelProps) {
                        <blockquote className="border-l-2 pl-4 italic text-muted-foreground">
                         {post.postContent}
                        </blockquote>
-                       <p className="text-sm mt-2"><span className="font-semibold">Suggested Reply:</span> {post.suggestedReply}</p>
-                       <div className="flex justify-end mt-2">
-                         <Button variant="outline" size="sm">Use Reply</Button>
+                       <div className="mt-4 space-y-3">
+                         {(post.suggestedReplies || []).map((reply, replyIndex) => (
+                            <div key={replyIndex} className="flex items-center justify-between gap-4 p-3 rounded-md bg-secondary/50">
+                                <p className="text-sm flex-1">{reply}</p>
+                                <Button variant="outline" size="sm">Use Reply</Button>
+                            </div>
+                         ))}
                        </div>
                     </div>
                   ))}
