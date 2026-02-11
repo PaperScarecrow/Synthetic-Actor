@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChatInterface } from "./chat-interface";
+import { CharacterReflection } from "./character-reflection";
 import { ToolPanel } from "./tool-panel";
 import { DailyBriefingPanel } from "./daily-briefing-panel";
 import { Button } from "./ui/button";
@@ -145,8 +146,9 @@ export function CharacterProfile({ character }: CharacterProfileProps) {
             <TabsTrigger value="history">Post History</TabsTrigger>
           </TabsList>
           
-          <TabsContent value="interaction">
+          <TabsContent value="interaction" className="space-y-4">
             <ChatInterface character={character} />
+            <CharacterReflection character={character} />
           </TabsContent>
 
           <TabsContent value="briefing">
