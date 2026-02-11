@@ -15,11 +15,17 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Wand2 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 import { intelligentWebNavigation } from "@/ai/flows/intelligent-web-navigation";
 import { createSocialMediaContent } from "@/ai/flows/social-media-content-creation";
 import { multilingualCulturalAlignment } from "@/ai/flows/multilingual-cultural-alignment";
 import { updateLoRA } from "@/ai/flows/lora-update";
+import { detectFollowerBots } from "@/ai/flows/bot-detection";
+
+import type { IntelligentWebNavigationOutput } from "@/ai/flows/intelligent-web-navigation";
+import type { BotDetectionOutput } from "@/ai/flows/bot-detection";
+
 
 interface ToolPanelProps {
   character: Character;
@@ -31,7 +37,7 @@ export function ToolPanel({ character }: ToolPanelProps) {
   // State for Web Navigation Tool
   const [webNavUrl, setWebNavUrl] = useState("");
   const [webNavPrompt, setWebNavPrompt] = useState("");
-  const [webNavResult, setWebNavResult] = useState<{ draftedContent: string; navigationHistory: string[] } | null>(null);
+  const [webNavResult, setWebNavResult] = useState<IntelligentWebNavigationOutput | null>(null);
   const [isWebNavLoading, setIsWebNavLoading] = useState(false);
 
   // State for Social Media Tool
@@ -50,6 +56,12 @@ export function ToolPanel({ character }: ToolPanelProps) {
   
   // State for LoRA Update
   const [isLoraLoading, setIsLoraLoading] = useState(false);
+
+  // State for Bot Detection Tool
+  const [botUsernames, setBotUsernames] = useState("user123\nbot_account_88\ntechie22\nSarah_J\nrandom_follower_999");
+  const [botDetectionResult, setBotDetectionResult] = useState<BotDetectionOutput | null>(null);
+  const [isBotDetectionLoading, setIsBotDetectionLoading] = useState(false);
+
 
   const handleWebNav = async () => {
     if (!webNavUrl || !webNavPrompt) {
@@ -123,6 +135,27 @@ export function ToolPanel({ character }: ToolPanelProps) {
       setIsLoraLoading(false);
     }
   }
+
+  const handleBotDetection = async () => {
+    if (!botUsernames) {
+      toast({ variant: "destructive", title: "Missing fields", description: "Please provide a list of usernames." });
+      return;
+    }
+    setIsBotDetectionLoading(true);
+    setBotDetectionResult(null);
+    try {
+      const usernames = botUsernames.split('\n').filter(u => u.trim() !== '');
+      const result = await detectFollowerBots({
+        followerUsernames: usernames,
+        characterProfile: `Name: ${character.name}, Core Interests: ${character.coreInterests.join(', ')}`,
+      });
+      setBotDetectionResult(result);
+    } catch (e) {
+      toast({ variant: "destructive", title: "Error", description: "Failed to run bot detection." });
+    } finally {
+      setIsBotDetectionLoading(false);
+    }
+  };
 
   return (
     <Card className="border-accent/50">
@@ -237,6 +270,48 @@ export function ToolPanel({ character }: ToolPanelProps) {
                     {isLoraLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
                     Check-in & Update Model
                 </Button>
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="item-5">
+            <AccordionTrigger className="font-headline text-lg">Follower Bot Detection</AccordionTrigger>
+            <AccordionContent className="space-y-4">
+              <p className="text-sm text-muted-foreground">
+                Analyze a list of followers to identify potential bots or synthetic accounts. Provide one username per line.
+              </p>
+              <div className="space-y-2">
+                <Label htmlFor="bot-usernames">Follower Usernames</Label>
+                <Textarea
+                  id="bot-usernames"
+                  placeholder="user123\nreal_person_42\nspambot99"
+                  value={botUsernames}
+                  onChange={(e) => setBotUsernames(e.target.value)}
+                  className="min-h-[120px]"
+                />
+              </div>
+              <Button onClick={handleBotDetection} disabled={isBotDetectionLoading}>
+                {isBotDetectionLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
+                Analyze Followers
+              </Button>
+              {botDetectionResult && (
+                <Card className="mt-4 bg-muted/50">
+                  <CardContent className="pt-6 space-y-4">
+                    <h4 className="font-semibold mb-2">Analysis Results</h4>
+                    <div className="space-y-3">
+                      {botDetectionResult.analysis.map((result, index) => (
+                        <div key={index} className="p-3 border rounded-lg bg-background shadow-sm">
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="font-semibold text-foreground">{result.username}</span>
+                            <Badge variant={result.isBot ? "destructive" : "secondary"}>
+                              {result.isBot ? "Likely Bot" : "Likely Human"} ({(result.confidence * 100).toFixed(0)}%)
+                            </Badge>
+                          </div>
+                          <p className="text-sm text-muted-foreground">{result.reasoning}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
             </AccordionContent>
           </AccordionItem>
         </Accordion>
